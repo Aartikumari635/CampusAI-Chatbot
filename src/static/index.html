@@ -1,0 +1,1181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>CampusAI | College Virtual Assistant</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🎓%3C/text%3E%3C/svg%3E">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        section {
+            scroll-margin-top: 85px;
+        }
+
+        /* ADMIN DASHBOARD */
+
+        .admin-section {
+            display: none;
+            padding: 25px;
+        }
+
+        .admin-login,
+        .admin-panel {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .admin-login {
+            max-width: 450px;
+            margin: 30px auto;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #1e293b;
+            background: #ffffff;
+        }
+
+        .admin-btn {
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .admin-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .admin-btn.danger {
+            background: #dc2626;
+        }
+
+        .admin-btn.success {
+            background: #15803d;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .admin-stat {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .admin-stat h2 {
+            font-size: 30px;
+            margin: 10px 0 0;
+        }
+
+        .admin-table-wrap {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .admin-table th {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .admin-table button {
+            margin: 3px;
+        }
+
+        .admin-chat-item {
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 9px;
+        }
+
+        .admin-message {
+            padding: 12px;
+            border-radius: 9px;
+            margin: 8px 0;
+            background: #f1f5f9;
+            color: #111827;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-message.user {
+            border-left: 4px solid #2563eb;
+        }
+
+        .admin-message.assistant {
+            border-left: 4px solid #16a34a;
+        }
+
+        .admin-notice {
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        /* PDF ASSISTANT */
+
+        .pdf-assistant {
+            margin: 25px 0;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            background: #ffffff;
+            color: #1e293b;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        .pdf-assistant h2 {
+            color: #111827;
+            font-size: 25px;
+            font-weight: 800;
+            margin: 0 0 12px;
+        }
+
+        .pdf-assistant h2 i {
+            color: #2563eb;
+        }
+
+        .pdf-description,
+        .pdf-note {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .pdf-upload-area {
+            padding: 30px 20px;
+            border: 2px dashed #94a3b8;
+            border-radius: 15px;
+            text-align: center;
+            margin: 18px 0;
+            background: #f8fafc;
+            transition: 0.2s;
+        }
+
+        .pdf-upload-area:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .pdf-upload-area > i {
+            display: block;
+            font-size: 42px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .pdf-upload-area h3 {
+            color: #1e293b;
+            font-size: 20px;
+            margin: 8px 0;
+        }
+
+        .pdf-upload-area p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .pdf-file-input {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 18px auto;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .pdf-file-input::file-selector-button {
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #ffffff;
+            color: #1e293b;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .pdf-btn {
+            padding: 12px 19px;
+            border: 0;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+            margin: 5px 3px;
+            transition: 0.2s;
+        }
+
+        .pdf-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .pdf-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .pdf-btn.remove {
+            background: #dc2626;
+        }
+
+        .pdf-question-area {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: stretch;
+        }
+
+        .pdf-question-area input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            background: #ffffff;
+            color: #111827;
+            font-size: 14px;
+        }
+
+        .pdf-question-area input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .pdf-status {
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #dbeafe;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .pdf-answer {
+            margin-top: 18px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            color: #111827;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 75px;
+            line-height: 1.7;
+            font-size: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* VOICE ASSISTANT */
+
+        .voice-btn,
+        .stop-voice-btn {
+            width: 45px;
+            min-width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .voice-btn {
+            background: #2563eb;
+        }
+
+        .voice-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .stop-voice-btn {
+            background: #dc2626;
+        }
+
+        .stop-voice-btn:hover {
+            background: #b91c1c;
+        }
+
+        .voice-status {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .admin-section {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .admin-section {
+                padding: 10px;
+            }
+
+            .admin-login,
+            .admin-panel {
+                padding: 15px;
+            }
+
+            .pdf-assistant {
+                padding: 16px;
+            }
+
+            .pdf-question-area {
+                flex-direction: column;
+            }
+
+            .pdf-question-area input,
+            .pdf-question-area button {
+                width: 100%;
+            }
+
+            .pdf-upload-area {
+                padding: 22px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>Campus<span>AI</span></h2>
+                <p>COLLEGE ASSISTANT</p>
+            </div>
+        </div>
+
+        <button class="new-chat" type="button" onclick="newChat()">
+            <i class="fa-solid fa-plus"></i>
+            New Chat
+        </button>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav>
+            <a href="#home" class="active" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#admissions" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-user-plus"></i> Admissions
+            </a>
+
+            <a href="#courses" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-book-open"></i> Courses
+            </a>
+
+            <a href="#faculty" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-chalkboard-user"></i> Faculty
+            </a>
+
+            <a href="#placements" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-briefcase"></i> Placements
+            </a>
+
+            <a href="#workspace" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-layer-group"></i> Student Workspace
+            </a>
+
+            <a href="#pdfAssistant" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-file-pdf"></i> PDF AI Assistant
+            </a>
+
+            <a href="#chat" onclick="setActiveNav(this)">
+                <i class="fa-solid fa-comments"></i> AI Chat Assistant
+            </a>
+
+            <a href="#adminPanel" onclick="openAdminPanel(); setActiveNav(this)">
+                <i class="fa-solid fa-user-shield"></i> Admin Dashboard
+            </a>
+        </nav>
+
+        <div class="menu-heading">RECENT CHATS</div>
+
+        <div class="chat-history-list" id="chatHistoryList"></div>
+
+        <div class="sidebar-bottom">
+
+            <div class="online">
+                <i class="fa-solid fa-circle"></i>
+                Assistant Online
+            </div>
+
+            <div class="profile" onclick="openProfile()">
+                <div class="avatar">S</div>
+
+                <div>
+                    <h4 id="profileName">Student</h4>
+                    <p id="profileEmail">College User</p>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h3>College Virtual Assistant</h3>
+                <p>Welcome to your smart college dashboard</p>
+            </div>
+
+            <div class="top-right">
+
+                <div class="status">
+                    <i class="fa-solid fa-circle"></i>
+                    Assistant Ready
+                </div>
+
+                <button class="clear-btn" type="button" onclick="clearCurrentChat()">
+                    <i class="fa-solid fa-trash"></i>
+                    Clear Chat
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- HOME -->
+
+        <section class="welcome" id="home">
+
+            <div>
+                <span class="tag">YOUR SMART COLLEGE ASSISTANT</span>
+
+                <h1>Welcome to <span>CampusAI</span> 🎓</h1>
+
+                <p>
+                    Your intelligent college virtual assistant.
+                    Explore admissions, courses, faculty, placements
+                    and student services. Ask questions and get
+                    college-related assistance in one place.
+                </p>
+
+                <button class="start-btn" type="button" onclick="focusChat()">
+                    <i class="fa-solid fa-comments"></i>
+                    Start Conversation
+                </button>
+            </div>
+
+            <div class="robot">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD FEATURES -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore College Services</h2>
+                    <p>Everything you need in one place.</p>
+                </div>
+
+                <span>QUICK ACCESS</span>
+            </div>
+
+            <div class="features">
+
+                <div class="feature-card" onclick="askCampus('Tell me about college admissions')">
+                    <div class="feature-icon"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3>Admissions</h3>
+                    <p>Admission process, eligibility, registration and required documents.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Tell me about college courses and departments')">
+                    <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Courses & Departments</h3>
+                    <p>Explore academic programmes and department information.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Tell me about college faculty')">
+                    <div class="feature-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <h3>Faculty</h3>
+                    <p>Get faculty and academic department information.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Tell me about college placements')">
+                    <div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3>Placements</h3>
+                    <p>Placement preparation, career guidance and recruitment information.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Give me student academic support information')">
+                    <div class="feature-icon"><i class="fa-solid fa-laptop"></i></div>
+                    <h3>Student Workspace</h3>
+                    <p>Academic support, study guidance and student resources.</p>
+                </div>
+
+                <div class="feature-card" onclick="focusChat()">
+                    <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>AI Chat Assistant</h3>
+                    <p>Ask questions and chat with your CampusAI assistant.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ADMISSIONS -->
+
+        <section class="content-section" id="admissions">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Admissions</h2>
+                    <p>Admission guidance and registration support.</p>
+                </div>
+            </div>
+
+            <div class="features">
+
+                <div class="feature-card" onclick="askCampus('Tell me about the admission process')">
+                    <div class="feature-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>Admission Process</h3>
+                    <p>Learn about the general admission procedure.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('What are the admission eligibility requirements?')">
+                    <div class="feature-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <h3>Eligibility</h3>
+                    <p>Ask about eligibility and admission requirements.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Which documents are required for admission?')">
+                    <div class="feature-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3>Required Documents</h3>
+                    <p>Get guidance about admission documents.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COURSES -->
+
+        <section class="content-section" id="courses">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Courses & Departments</h2>
+                    <p>Explore academic programmes.</p>
+                </div>
+            </div>
+
+            <div class="features">
+
+                <div class="feature-card" onclick="askCampus('Tell me about Computer Science Engineering')">
+                    <div class="feature-icon"><i class="fa-solid fa-computer"></i></div>
+                    <h3>Computer Science</h3>
+                    <p>Computer Science Engineering information.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Tell me about Information Technology')">
+                    <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Information Technology</h3>
+                    <p>Explore IT-related academic information.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Tell me about engineering courses')">
+                    <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Engineering</h3>
+                    <p>Ask about engineering programmes.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FACULTY -->
+
+        <section class="content-section" id="faculty">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Faculty Information</h2>
+                    <p>Faculty and department support.</p>
+                </div>
+            </div>
+
+            <div class="features">
+
+                <div class="feature-card" onclick="askCampus('Tell me about department faculty')">
+                    <div class="feature-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>Department Faculty</h3>
+                    <p>Ask about department faculty information.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('How can I contact my faculty?')">
+                    <div class="feature-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <h3>Faculty Contact</h3>
+                    <p>Get guidance about contacting faculty.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PLACEMENTS -->
+
+        <section class="content-section" id="placements">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Training & Placements</h2>
+                    <p>Career guidance and placement preparation.</p>
+                </div>
+            </div>
+
+            <div class="features">
+
+                <div class="feature-card" onclick="askCampus('Tell me about campus placements')">
+                    <div class="feature-icon"><i class="fa-solid fa-building"></i></div>
+                    <h3>Campus Placements</h3>
+                    <p>Learn about campus placement procedures.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('How should I prepare for technical interviews?')">
+                    <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Interview Preparation</h3>
+                    <p>Prepare for technical interviews.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Give me resume preparation tips')">
+                    <div class="feature-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3>Resume Guidance</h3>
+                    <p>Learn to prepare a professional resume.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENT WORKSPACE -->
+
+        <section class="content-section" id="workspace">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student Workspace</h2>
+                    <p>Academic support and student resources.</p>
+                </div>
+            </div>
+
+            <div class="features">
+
+                <div class="feature-card" onclick="askCampus('Give me semester exam study tips')">
+                    <div class="feature-icon"><i class="fa-solid fa-book"></i></div>
+                    <h3>Study Support</h3>
+                    <p>Get study tips and academic guidance.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Help me prepare for semester exams')">
+                    <div class="feature-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                    <h3>Exam Preparation</h3>
+                    <p>Prepare for exams with topic-wise assistance.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Give me programming practice topics')">
+                    <div class="feature-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Programming Practice</h3>
+                    <p>Explore coding and programming topics.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Give me computer science project ideas')">
+                    <div class="feature-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h3>Project Help</h3>
+                    <p>Get guidance for academic projects.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Give me career guidance')">
+                    <div class="feature-icon"><i class="fa-solid fa-compass"></i></div>
+                    <h3>Career Guidance</h3>
+                    <p>Explore career paths and skill development.</p>
+                </div>
+
+                <div class="feature-card" onclick="askCampus('Give me technical skill development tips')">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Skill Development</h3>
+                    <p>Improve your technical skills.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PDF AI ASSISTANT -->
+
+        <section class="content-section" id="pdfAssistant">
+
+            <div class="pdf-assistant">
+
+                <h2>
+                    <i class="fa-solid fa-file-pdf"></i>
+                    PDF AI Assistant
+                </h2>
+
+                <p class="pdf-description">
+                    Upload your study notes, syllabus or PDF document.
+                    CampusAI can answer questions using the uploaded PDF.
+                </p>
+
+                <div class="pdf-upload-area">
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    <h3>Upload your PDF</h3>
+
+                    <p>Select a PDF file from your device.</p>
+
+                    <input
+                        type="file"
+                        id="pdfFileInput"
+                        class="pdf-file-input"
+                        accept=".pdf,application/pdf"
+                    >
+
+                    <button
+                        type="button"
+                        class="pdf-btn"
+                        id="pdfUploadBtn"
+                        onclick="uploadPDF()"
+                    >
+                        <i class="fa-solid fa-upload"></i>
+                        Upload PDF
+                    </button>
+
+                </div>
+
+                <div id="pdfStatus" class="pdf-status" role="status" aria-live="polite">
+                    No PDF uploaded yet. Please log in as a student and upload a PDF.
+                </div>
+
+                <div class="pdf-question-area">
+
+                    <input
+                        type="text"
+                        id="pdfQuestionInput"
+                        placeholder="Ask a question about your uploaded PDF..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        class="pdf-btn"
+                        id="pdfAskBtn"
+                        onclick="askPDF()"
+                    >
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Ask PDF
+                    </button>
+
+                </div>
+
+                <div id="pdfAnswer" class="pdf-answer" aria-live="polite">
+                    Your PDF-based answers will appear here.
+                </div>
+
+                <button
+                    type="button"
+                    class="pdf-btn remove"
+                    id="pdfRemoveBtn"
+                    onclick="removePDF()"
+                >
+                    <i class="fa-solid fa-trash"></i>
+                    Remove PDF
+                </button>
+
+                <p class="pdf-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    PDF limit: 5 MB and up to 100 pages.
+                    Scanned PDFs may require OCR processing.
+                    Avoid uploading confidential or sensitive documents.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+
+        <section class="admin-section" id="adminPanel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-user-shield"></i>
+                        Admin Dashboard
+                    </h2>
+                    <p>Manage student accounts and review chat history.</p>
+                </div>
+            </div>
+
+            <div class="admin-login" id="adminLoginBox">
+
+                <h2>Administrator Login</h2>
+                <p>Sign in using your existing admin account.</p>
+
+                <form onsubmit="event.preventDefault(); adminLogin();">
+
+                    <label for="adminEmail">Admin Email</label>
+
+                    <input
+                        class="admin-input"
+                        id="adminEmail"
+                        type="email"
+                        placeholder="Enter admin email"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="adminPassword">Password</label>
+
+                    <input
+                        class="admin-input"
+                        id="adminPassword"
+                        type="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button class="admin-btn" type="submit" id="adminLoginBtn">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Login
+                    </button>
+
+                </form>
+
+                <p id="adminLoginMessage" role="alert"></p>
+
+            </div>
+
+            <div id="adminDashboardBox" style="display:none;">
+
+                <div class="admin-panel">
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+
+                        <div>
+                            <h2>Overview</h2>
+                            <p id="adminWelcome">Administrator</p>
+                        </div>
+
+                        <button class="admin-btn danger" type="button" onclick="adminLogout()">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Logout
+                        </button>
+
+                    </div>
+
+                    <div class="admin-notice">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Student chat history is accessible to authorized administrators.
+                        Use it only for legitimate college support and moderation.
+                    </div>
+
+                    <div class="admin-stats">
+
+                        <div class="admin-stat">
+                            <p><i class="fa-solid fa-users"></i> Total Students</p>
+                            <h2 id="totalStudents">0</h2>
+                        </div>
+
+                        <div class="admin-stat">
+                            <p><i class="fa-solid fa-user-check"></i> Active Students</p>
+                            <h2 id="activeStudents">0</h2>
+                        </div>
+
+                        <div class="admin-stat">
+                            <p><i class="fa-solid fa-user-slash"></i> Blocked Students</p>
+                            <h2 id="blockedStudents">0</h2>
+                        </div>
+
+                    </div>
+
+                    <button class="admin-btn" type="button" onclick="loadAdminDashboard()">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh Dashboard
+                    </button>
+
+                </div>
+
+                <div class="admin-panel">
+
+                    <h2>
+                        <i class="fa-solid fa-users"></i>
+                        Student Management
+                    </h2>
+
+                    <div class="admin-table-wrap">
+
+                        <table class="admin-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Registered</th>
+                                    <th>Last Login</th>
+                                    <th>Action</th>
+                                    <th>Chats</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminStudentTable">
+                                <tr>
+                                    <td colspan="8">
+                                        Login as admin to load students.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-panel">
+
+                    <h2>
+                        <i class="fa-solid fa-comments"></i>
+                        Student Chat History
+                    </h2>
+
+                    <p id="selectedStudentLabel">
+                        Select a student to view their chat history.
+                    </p>
+
+                    <div id="adminChatHistory"></div>
+                    <div id="adminChatMessages"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHAT ASSISTANT -->
+
+        <section class="chat-section" id="chat">
+
+            <div class="chat-header">
+
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h3>CampusAI Assistant</h3>
+                    <p>Your College Virtual Assistant</p>
+                </div>
+
+                <div class="active-label">
+                    <i class="fa-solid fa-circle"></i>
+                    Online
+                </div>
+
+            </div>
+
+            <div class="messages" id="messages">
+
+                <div class="message">
+
+                    <div class="message-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="message-content">
+                        Hello! Welcome to CampusAI. 🎓
+                        How can I help you today?
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="quick-questions">
+
+                <button type="button" onclick="askCampus('Tell me about college admissions')">
+                    Admissions
+                </button>
+
+                <button type="button" onclick="askCampus('Tell me about courses')">
+                    Courses
+                </button>
+
+                <button type="button" onclick="askCampus('Tell me about placements')">
+                    Placements
+                </button>
+
+                <button type="button" onclick="askCampus('Give me study tips')">
+                    Study Tips
+                </button>
+
+            </div>
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask CampusAI anything about your college..."
+                    autocomplete="off"
+                >
+
+                <button
+                    class="clear-input-btn"
+                    id="clearInputBtn"
+                    type="button"
+                    title="Clear message"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <button
+                    class="send-btn"
+                    id="sendBtn"
+                    type="button"
+                    onclick="sendMessage()"
+                    aria-label="Send message"
+                >
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+
+                <button
+                    class="voice-btn"
+                    id="voiceBtn"
+                    type="button"
+                    title="Speak your question"
+                    aria-label="Start voice input"
+                >
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+
+                <button
+                    class="stop-voice-btn"
+                    id="stopVoiceBtn"
+                    type="button"
+                    title="Stop voice"
+                    aria-label="Stop voice"
+                >
+                    <i class="fa-solid fa-stop"></i>
+                </button>
+
+            </div>
+
+            <div class="voice-status" id="voiceStatus" aria-live="polite">
+                Click the microphone to ask a question by voice.
+            </div>
+
+            <div class="disclaimer">
+                CampusAI can make mistakes. Please verify important college information.
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 CampusAI | College Virtual Assistant
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
